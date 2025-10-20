@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sunmoon — Simple Restaurant</title>
+  <style>
+    :root{--accent:#d35400;--muted:#666}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;color:#222;line-height:1.4}
+    header{background:linear-gradient(90deg,#fff 0,#fff 60%,rgba(0,0,0,0.03));border-bottom:1px solid #eee}
+    .wrap{max-width:1100px;margin:0 auto;padding:18px}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;background:var(--accent);color:#fff;border-radius:8px;display:grid;place-items:center;font-weight:700}
+    nav a{margin-left:14px;color:var(--muted);text-decoration:none;font-size:15px}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;padding:36px 0}
+    .hero h1{margin:0 0 10px 0;font-size:28px}
+    .hero p{margin:0 0 16px;color:var(--muted)}
+    .cta{display:inline-block;background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none}
+    .card{background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.06);padding:14px}
+
+    /* menu */
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+    .dish{border-radius:10px;overflow:hidden;border:1px solid #eee;display:flex;gap:12px}
+    .dish img{width:120px;height:100px;object-fit:cover}
+    .dish .info{padding:10px}
+    .dish h4{margin:0 0 6px 0;font-size:16px}
+    .price{color:var(--accent);font-weight:700}
+
+    /* filter, section */
+    .section{padding:30px 0}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .btn{padding:8px 10px;background:#f6f6f6;border-radius:8px;border:1px solid transparent;cursor:pointer}
+    .btn.active{background:var(--accent);color:#fff}
+
+    /* gallery */
+    .gallery{display:flex;gap:8px;flex-wrap:wrap}
+    .gallery img{width:calc(33.333% - 8px);height:120px;object-fit:cover;border-radius:8px;cursor:pointer}
+
+    /* reservation */
+    form{display:grid;gap:8px}
+    input,select,textarea{padding:10px;border-radius:8px;border:1px solid #ddd}
+    .row{display:flex;gap:8px}
+    .row > *{flex:1}
+
+    footer{background:#fafafa;padding:18px 0;border-top:1px solid #eee}
+
+    /* responsive */
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.gallery img{width:calc(50% - 8px)}}
+    @media(max-width:480px){.gallery img{width:100%}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <div style="font-weight:700">Sunmoon</div>
+          <div style="font-size:12px;color:var(--muted)">Authentic flavours</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#reserve">Reserve</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Sunmoon Restaurant</h1>
+        <p>we know what you want - order now and enjoy you meal.</p>
+        <a class="cta" href="#reserve">resarve table</a>
+
+        <div class="section card" style="margin-top:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>Todays special</strong>
+            <span style="color:var(--muted);font-size:13px">Fresh & seasonal</span>
+          </div>
+          <div class="menu-grid" id="menu">
+            <!-- dishes injected -->
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <strong>Quick info</strong>
+          <p style="color:var(--muted);font-size:14px;margin:8px 0">Open: 11:00 - 22:00</p>
+          <p style="margin:8px 0"><span style="font-weight:700">Address:</span><br/>House 12, Dhanmondi, Dhaka</p>
+          <p style="margin:8px 0">Phone: +8801XXXXXXXXX</p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <strong>Gallery</strong>
+          <div class="gallery" id="gallery">
+            <!-- images injected -->
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h3>Menu filter</h3>
+        <div class="filters" id="filters">
+          <button class="btn active" data-filter="all">All</button>
+          <button class="btn" data-filter="veg">Veg</button>
+          <button class="btn" data-filter="nonveg">Non-Veg</button>
+          <button class="btn" data-filter="drinks">Drinks</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reserve">
+      <div class="card">
+        <h3>Reservation</h3>
+        <form id="resForm" onsubmit="return false">
+          <div class="row">
+            <input id="name" placeholder="Full name" required />
+            <input id="phone" placeholder="Phone" required />
+          </div>
+          <div class="row">
+            <input id="date" type="date" required />
+            <input id="time" type="time" required />
+          </div>
+          <select id="people">
+            <option value="1">1 person</option>
+            <option value="2">2 people</option>
+            <option value="4">4 people</option>
+            <option value="6">6+ people</option>
+          </select>
+          <textarea id="note" rows="3" placeholder="Special requests (optional)"></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" type="button" onclick="previewReservation()">Preview</button>
+            <button class="btn" type="button" onclick="submitReservation()">Send</button>
+          </div>
+          <div id="resMsg" style="margin-top:8px;color:var(--muted)"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="card">
+        <h3>Contact</h3>
+        <p style="margin:6px 0">Email: hello@sunmoon.example</p>
+        <p style="margin:6px 0">Phone: +8801XXXXXXXXX</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center">
+      <div>© Resto 2025</div>
+      <div style="color:var(--muted)">Made with simple HTML, CSS, JS</div>
+    </div>
+  </footer>
+
+  <script>
+    // data
+    const dishes = [
+      {id:1,name:'Chicken Biryani',cat:'nonveg',price:'5 USD',img:'chicken.jpg'},
+      {id:2,name:'Veg Thali',cat:'veg',price:'2.5 USD',img:'veg.jpg'},
+      {id:3,name:'Grilled Fish',cat:'nonveg',price:'4 USD',img:'https://images.unsplash.com/photo-1546069901-eacef0df6022?auto=format&fit=crop&w=600&q=60'},
+      {id:4,name:'Paneer Masala',cat:'veg',price:'2 USD',img:'paneer.jpg'},
+      {id:5,name:'Lassi',cat:'drinks',price:'1 USD',img:'lassi.jpg'},
+      {id:6,name:'Soft Drink',cat:'drinks',price:'0.5 USD',img:'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=60'}
+    ];
+
+    const galleryImgs = [
+      'https://images.unsplash.com/photo-1541542684-3d5c3d7d3b35?auto=format&fit=crop&w=800&q=60',
+      'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=60',
+      'https://images.unsplash.com/photo-1555993539-1732f4e5a5a6?auto=format&fit=crop&w=800&q=60'
+    ];
+
+    // render menu
+    const menuEl = document.getElementById('menu');
+    function renderMenu(list){
+      menuEl.innerHTML = list.map(d=>`
+        <div class="dish">
+          <img src="${d.img}" alt="${d.name}" />
+          <div class="info">
+            <h4>${d.name}</h4>
+            <div style="font-size:13px;color:var(--muted)">Category: ${d.cat}</div>
+            <div class="price">${d.price}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderMenu(dishes);
+
+    // filters
+    document.getElementById('filters').addEventListener('click', e=>{
+      if(!e.target.dataset.filter) return;
+      document.querySelectorAll('#filters .btn').forEach(b=>b.classList.remove('active'));
+      e.target.classList.add('active');
+      const f = e.target.dataset.filter;
+      if(f==='all') renderMenu(dishes);
+      else renderMenu(dishes.filter(d=>d.cat===f));
+    });
+
+    // gallery
+    const gal = document.getElementById('gallery');
+    gal.innerHTML = galleryImgs.map(u=>`<img src="${u}" alt="gallery" onclick="openImage('${u}')">`).join('');
+    function openImage(url){
+      const w = window.open('','_blank');
+      w.document.write(`<img src="${url}" style="max-width:100%;height:auto">`);
+    }
+
+    // reservation
+    function previewReservation(){
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const people = document.getElementById('people').value;
+      if(!name||!phone||!date||!time){ document.getElementById('resMsg').innerText='সব ঘর ঠিকমতো ভরাও।'; return }
+      document.getElementById('resMsg').innerText = `Preview — ${name}, ${phone}, ${date} ${time}, ${people}`;
+    }
+
+    function submitReservation(){
+      const msg = document.getElementById('resMsg');
+      previewReservation();
+      if(msg.innerText.startsWith('Preview')){
+        // simulate send
+        msg.innerText = 'রিজার্ভেশন পাঠানো হয়েছে। আপনার ফোনে কনফার্মেশন আসবে।';
+        // clear after short
+        setTimeout(()=>{
+          document.getElementById('resForm').reset();
+          msg.innerText='';
+        },3000);
+      }
+    }
+
+    // small helper: make images load with alt fallback
+    document.querySelectorAll('img').forEach(i=>i.onerror=function(){this.style.opacity=0.85});
+  </script>
+</body>
+</html>
